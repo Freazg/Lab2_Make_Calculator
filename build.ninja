@@ -1,0 +1,20 @@
+# build.ninja - Сценарій збірки для Ninja
+# Автор: Сас Євгеній, IO-31
+
+# Включаємо правила
+include rules.ninja
+
+# Компіляція calculator.cpp
+build calculator.o: cxx_compile calculator.cpp
+
+# Компіляція main.cpp
+build main.o: cxx_compile main.cpp
+
+# Створення статичної бібліотеки
+build libcalculator.a: create_static_lib calculator.o
+
+# Компонування виконуваного файлу
+build calculator: cxx_link main.o libcalculator.a
+
+# Ціль за замовчуванням
+default calculator

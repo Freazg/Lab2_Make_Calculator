@@ -1,0 +1,17 @@
+# Compiled files
+*.o
+*.a
+calculator
+
+# Build directories
+build/
+cmake-build-*/
+
+# Ninja files
+.ninja_log
+.ninja_deps
+
+# IDE files
+.vscode/
+.idea/
+*.swp

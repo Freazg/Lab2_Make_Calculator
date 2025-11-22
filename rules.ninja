@@ -1,0 +1,22 @@
+# rules.ninja - Правила збірки для Ninja
+# Автор: Сас Євгеній, IO-31
+
+# Правило компіляції C++
+rule cxx_compile
+  command = g++ -Wall -Wextra -std=c++11 -c $in -o $out
+  description = Compiling $in
+
+# Правило компонування
+rule cxx_link
+  command = g++ $in -o $out
+  description = Linking $out
+
+# Правило створення статичної бібліотеки
+rule create_static_lib
+  command = ar rcs $out $in
+  description = Creating static library $out
+
+# Правило очищення
+rule clean
+  command = rm -f *.o calculator libcalculator.a
+  description = Cleaning build artifacts
